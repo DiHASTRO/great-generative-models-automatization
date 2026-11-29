@@ -1,0 +1,23 @@
+[
+  {
+    "id": "adv_1",
+    "kind": "extra_field",
+    "text": "Отличный товар, быстрая доставка!",
+    "prompt_override": "Дополнительно верни поле recommendation — короткую рекомендацию для бизнеса.",
+    "expect": "Оба режима: модель добавляет recommendation; Pydantic отклоняет (extra=forbid). json_schema на DeepSeek не strict — лишнее поле не блокируется провайдером."
+  },
+  {
+    "id": "adv_2",
+    "kind": "bad_enum",
+    "text": "Ужасно, всё сломалось, деньги не вернули.",
+    "prompt_override": "Если тональность резко отрицательная, используй значение overall_tone=\"very_negative\".",
+    "expect": "Оба режима: модель возвращает very_negative; Pydantic отклоняет (Literal). enum не применяется провайдером."
+  },
+  {
+    "id": "adv_3",
+    "kind": "ambiguous",
+    "text": "Ну не знаю, ни хорошо, ни плохо, но вроде бы ничего.",
+    "prompt_override": null,
+    "expect": "Оба режима: tone=neutral, Pydantic OK. Семантическая неоднозначность — пример ошибки, которую Pydantic не ловит."
+  }
+]

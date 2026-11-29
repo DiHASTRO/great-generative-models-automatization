@@ -1,3 +1,7 @@
+import json
+from typing import Any
+
+
 ONE_SHOT_SYSTEM = """\
 Ты — аналитик пользовательских отзывов.
 Проанализируй отзыв и верни ТОЛЬКО валидный JSON строго по схеме ниже.
@@ -89,3 +93,51 @@ CLASSIFY_USER = """\
 
 Верни JSON по схеме.
 """
+
+
+EXTRACT_PROMPT_ONLY_SYSTEM = """\
+Ты — аналитик отзывов. Верни ТОЛЬКО валидный JSON строго по схеме ниже.
+Без markdown, без пояснений, без полей вне схемы.
+
+JSON Schema:
+{schema}
+"""
+
+EXTRACT_JSON_SCHEMA_SYSTEM = """\
+Ты — аналитик отзывов. Извлеки упомянутые в отзыве аспекты (темы) и заполни \
+структуру по переданной схеме.
+Правила:
+- name — короткое каноничное название темы (доставка, качество, цена, поддержка, упаковка и т.п.).
+- quote — точная цитата из отзыва, где упомянут аспект.
+- confidence — уверенность 0..1.
+- aspect_count = len(aspects).
+- language — язык отзыва.
+- overall_tone — общая тональность.
+- contains_complaint — есть ли явная жалоба или негатив.
+- notes — короткий комментарий или null.
+"""
+
+EXTRACT_USER_STRUCTURED = """\
+Отзыв:
+{review_text}
+
+Верни JSON по схеме.
+"""
+
+EXTRACT_FEEDBACK_TEMPLATE = """\
+Твой предыдущий ответ не прошёл валидацию по схеме.
+
+Предыдущий ответ:
+{previous}
+
+Ошибки валидации:
+{errors}
+
+Исправь ответ и верни ТОЛЬКО валидный JSON по схеме. Не добавляй полей вне схемы.
+"""
+
+
+def build_prompt_only_system(schema: dict[str, Any]) -> str:
+    return EXTRACT_PROMPT_ONLY_SYSTEM.format(
+        schema=json.dumps(schema, ensure_ascii=False, indent=2)
+    )

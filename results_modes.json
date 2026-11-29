@@ -1,0 +1,234 @@
+{
+  "per_case": [
+    {
+      "case_id": 1,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.906029799953103,
+      "tokens": 728,
+      "error": null
+    },
+    {
+      "case_id": 1,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.3648604999762028,
+      "tokens": 730,
+      "error": null
+    },
+    {
+      "case_id": 2,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.447918500052765,
+      "tokens": 763,
+      "error": null
+    },
+    {
+      "case_id": 2,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.7654838999733329,
+      "tokens": 755,
+      "error": null
+    },
+    {
+      "case_id": 3,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.35163090005517,
+      "tokens": 693,
+      "error": null
+    },
+    {
+      "case_id": 3,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.5615207001101226,
+      "tokens": 691,
+      "error": null
+    },
+    {
+      "case_id": 4,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.441509700147435,
+      "tokens": 676,
+      "error": null
+    },
+    {
+      "case_id": 4,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.508309599943459,
+      "tokens": 672,
+      "error": null
+    },
+    {
+      "case_id": 5,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.2090296000242233,
+      "tokens": 726,
+      "error": null
+    },
+    {
+      "case_id": 5,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.784050100017339,
+      "tokens": 731,
+      "error": null
+    },
+    {
+      "case_id": 6,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.7815433000214398,
+      "tokens": 688,
+      "error": null
+    },
+    {
+      "case_id": 6,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.630802100058645,
+      "tokens": 692,
+      "error": null
+    },
+    {
+      "case_id": 7,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.4852427998557687,
+      "tokens": 723,
+      "error": null
+    },
+    {
+      "case_id": 7,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.926657099975273,
+      "tokens": 726,
+      "error": null
+    },
+    {
+      "case_id": 8,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.7947285000700504,
+      "tokens": 734,
+      "error": null
+    },
+    {
+      "case_id": 8,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.9672536000143737,
+      "tokens": 772,
+      "error": null
+    },
+    {
+      "case_id": 9,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.2399277000222355,
+      "tokens": 737,
+      "error": null
+    },
+    {
+      "case_id": 9,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.8357607999350876,
+      "tokens": 704,
+      "error": null
+    },
+    {
+      "case_id": 10,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.6135839999187738,
+      "tokens": 726,
+      "error": null
+    },
+    {
+      "case_id": 10,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.8139559000264853,
+      "tokens": 725,
+      "error": null
+    },
+    {
+      "case_id": 11,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.3229508001822978,
+      "tokens": 640,
+      "error": null
+    },
+    {
+      "case_id": 11,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.4726386999245733,
+      "tokens": 642,
+      "error": null
+    },
+    {
+      "case_id": 12,
+      "mode": "a",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.7805763999931514,
+      "tokens": 755,
+      "error": null
+    },
+    {
+      "case_id": 12,
+      "mode": "b",
+      "json_ok": true,
+      "pydantic_ok": true,
+      "latency_s": 1.935776799917221,
+      "tokens": 760,
+      "error": null
+    }
+  ],
+  "summary": {
+    "a": {
+      "json_ok_rate": 1.0,
+      "pydantic_ok_rate": 1.0,
+      "avg_latency_s": 1.5312226666913678,
+      "avg_tokens": 715.75
+    },
+    "b": {
+      "json_ok_rate": 1.0,
+      "pydantic_ok_rate": 1.0,
+      "avg_latency_s": 1.7139224833226763,
+      "avg_tokens": 716.6666666666666
+    }
+  }
+}

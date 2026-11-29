@@ -92,7 +92,7 @@ def run_workflow(
 ) -> tuple[ReviewAnalysis, float, int, int, bool, Optional[str]]:
     start = time.perf_counter()
     try:
-        result, tokens = analyze_workflow(review_text)
+        result, tokens, _report = analyze_workflow(review_text, mode="b")
         return result, time.perf_counter() - start, 2, tokens, True, None
     except Exception as e:
         return (

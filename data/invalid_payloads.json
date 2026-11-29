@@ -1,0 +1,41 @@
+[
+  {
+    "id": "inv_1",
+    "reason": "name слишком короткое",
+    "payload": {
+      "aspects": [{"name": "x", "quote": "курьер опоздал", "confidence": 0.9}],
+      "aspect_count": 1,
+      "language": "ru",
+      "overall_tone": "negative",
+      "contains_complaint": true,
+      "notes": null
+    }
+  },
+  {
+    "id": "inv_2",
+    "reason": "confidence вне диапазона",
+    "payload": {
+      "aspects": [{"name": "доставка", "quote": "опоздал на час", "confidence": 1.5}],
+      "aspect_count": 1,
+      "language": "ru",
+      "overall_tone": "negative",
+      "contains_complaint": true,
+      "notes": null
+    }
+  },
+  {
+    "id": "inv_3",
+    "reason": "aspect_count не совпадает с len(aspects)",
+    "payload": {
+      "aspects": [
+        {"name": "доставка", "quote": "опоздал на час", "confidence": 0.9},
+        {"name": "качество", "quote": "товар отличный", "confidence": 0.9}
+      ],
+      "aspect_count": 5,
+      "language": "ru",
+      "overall_tone": "mixed",
+      "contains_complaint": true,
+      "notes": null
+    }
+  }
+]
