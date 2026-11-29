@@ -1,0 +1,16 @@
+{
+  "A": {
+    "avg_latency_s": 3.32,
+    "avg_tokens": 2228.6,
+    "avg_tool_calls": 1.2,
+    "avg_iterations": 2.0,
+    "total_errors": 0
+  },
+  "B": {
+    "avg_latency_s": 4.93,
+    "avg_tokens": 2001.0,
+    "avg_tool_calls": 1.2,
+    "avg_iterations": 2.0,
+    "total_errors": 0
+  }
+}

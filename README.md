@@ -1,85 +1,100 @@
-# Review Analyzer - Structured Outputs
+# Review Analyzer - Tool Calling и MCP
 
 ## 1. Описание
 
-Проект автоматического анализа пользовательских отзывов. На вход - текст отзыва, на выходе - структурированный результат: общая тональность, список аспектов с тональностью и цитатами, резюме, рекомендация для бизнеса.
+Проект автоматического анализа пользовательских отзывов. Данная ветка расширяет workflow из первого и второго этапов: добавлены внешние инструменты, доступ к историческим данным и автоматическое создание тикетов в поддержку.
 
-Данная ветка содержит реализацию второго этапа курса: механизм структурированной генерации с валидацией и retry, интегрированный в workflow из первого этапа.
+Реализованы два способа подключения инструментов к LLM:
 
-**Вход:** `review_text: str`.
-**Выход:** `ReviewAnalysis` - общая тональность, аспекты, резюме, рекомендация.
+- **Вариант A:** прямой Tool Calling через `chat.completions` DeepSeek.
+- **Вариант B:** те же инструменты через MCP-сервер (stdio).
 
-## 2. Контекст
+## 2. Инструменты
 
-Workflow из первого этапа:
+Реализация: `src/tools/review_tools.py`. Три инструмента с Pydantic-валидацией аргументов.
 
-- **Шаг 1 - Extraction:** извлечение аспектов из отзыва.
-- **Шаг 2 - Classify & Summarize:** определение тональности аспектов, общей тональности, генерация резюме и рекомендации.
+### 2.1. `get_aspect_stats(aspect, days)`
 
-В данной ветке шаг 1 (Extraction) переведён на структурированную генерацию с валидацией и retry. Шаг 2 не изменялся.
+Статистика по аспекту за период: число упоминаний, распределение тональности, средняя уверенность.
 
-## 3. Схема данных
-
-Реализация: `src/schema.py`, модель `ExtractionResult`.
-
-### 3.1. Поля
-
-`AspectRaw`:
-
-| Поле | Тип | Ограничения |
+| Аргумент | Тип | Ограничения |
 |---|---|---|
-| `name` | `str` | `min_length=2`, `max_length=50` |
-| `quote` | `str` | `min_length=3`, `max_length=500` |
-| `confidence` | `float` | `ge=0.0`, `le=1.0` |
+| `aspect` | `str` | одно из: `доставка`, `качество`, `цена`, `поддержка`, `упаковка`, `батарея` |
+| `days` | `int` | `ge=1`, `le=365`, по умолчанию 30 |
 
-`ExtractionResult`:
+### 2.2. `search_reviews(query, tone, limit)`
 
-| Поле | Тип | Ограничения |
+Поиск отзывов по подстроке в тексте, опционально с фильтром по тональности.
+
+| Аргумент | Тип | Ограничения |
 |---|---|---|
-| `aspects` | `List[AspectRaw]` | уникальность по `name` (field_validator) |
-| `aspect_count` | `int` | `ge=0`, `le=20`, равен `len(aspects)` (model_validator) |
-| `language` | `Literal["ru","en","other"]` | - |
-| `overall_tone` | `Literal["positive","negative","neutral","mixed"]` | - |
-| `contains_complaint` | `bool` | - |
-| `notes` | `Optional[str]` | `max_length=200`, по умолчанию `None` |
+| `query` | `str` | `min_length=1`, `max_length=100` |
+| `tone` | `Optional[Literal]` | `positive / negative / neutral` |
+| `limit` | `int` | `ge=1`, `le=20`, по умолчанию 5 |
 
-Обе модели: `extra="forbid"`.
+### 2.3. `create_support_ticket(review_text, priority, reason)`
 
-Покрытие требований: 6 полей разных типов, 2 поля с `Literal`, 1 поле `Optional`, 5 ограничений через `Field`, `extra="forbid"`, один `field_validator` и один `model_validator`.
+Создание тикета в поддержку. Запись - только в `data/tickets.json`.
 
-### 3.2. Что применяется на уровне провайдера
+| Аргумент | Тип | Ограничения |
+|---|---|---|
+| `review_text` | `str` | `min_length=5`, `max_length=2000` |
+| `priority` | `Literal` | `low / medium / high`, по умолчанию `medium` |
+| `reason` | `str` | `max_length=200`, по умолчанию `auto` |
 
-Проверено на двух провокациях (`adv_1`, `adv_2`): DeepSeek `json_schema` не strict. Даже при `strict: true` и всех полях в `required` модель вернула поле вне схемы (`recommendation`) и значение вне enum (`very_negative`).
+## 3. Хранилище
 
-**Гарантии провайдера:** синтаксически валидный JSON, наличие required-полей, типы верхнего уровня.
+- `data/reviews.db` - SQLite с 50 историческими отзывами и аспектами. Подключение **read-only** (`file:...?mode=ro`), любая запись падает с `OperationalError`.
+- `data/tickets.json` - JSON-файл, создаётся при первом тикете.
+- `scripts/seed_db.py` - детерминированная генерация `reviews.db` (seed=42) из `data/test_cases.json`.
 
-**Проверки только в Pydantic:** `additionalProperties`, `enum`, `min/max`, кастомные валидаторы.
+## 4. Вариант A - прямой Tool Calling
 
-## 4. Режимы генерации
+Реализация: `src/tool_calling.py`.
 
-Реализация: `src/structured.py`.
+Цикл:
 
-- **Режим A (Prompt-only):** Pydantic-схема вкладывается в system-промпт. Запрос через `chat.completions` с `response_format={"type": "json_object"}`, ответ валидируется через Pydantic.
-- **Режим B (JSON Schema):** схема передаётся в `responses.create` через `text.format` с `type="json_schema"`.
+1. Отправка запроса в LLM с описанием инструментов (`TOOL_SCHEMAS`) через `tools=[...]`, `tool_choice="auto"`.
+2. Если модель вернула `tool_calls` - валидация аргументов через Pydantic, вызов инструмента, добавление результата в историю как `role="tool"`.
+3. Повтор шага 1–2 до финального ответа или лимита итераций (6).
+4. При ошибке валидации или неизвестном инструменте в историю добавляется `{"error": ...}`, цикл продолжается.
 
-Оба режима используют одну модель (`deepseek-v4-pro`), `temperature=0`, `reasoning_effort="none"`.
+## 5. Вариант B - MCP
 
-## 5. Retry
+### 5.1. Сервер
 
-Реализация: `src/retry.py`, функция `extract_with_retry`.
+Реализация: `mcp_server.py`, транспорт stdio. Опубликованы три инструмента с именами `tool_*`, каждый вызывает соответствующую функцию из `src/tools/review_tools.py`.
 
-Алгоритм:
+### 5.2. Клиент
 
-1. Вызов LLM.
-2. Парсинг JSON, валидация через `ExtractionResult`.
-3. При `ValidationError` - формирование сообщения с предыдущим ответом и списком ошибок (`loc`, `msg`), повторный вызов.
-4. Максимум 1 первичная + 2 повторных попытки.
-5. При исчерпании - возврат fallback-объекта `ExtractionResult` (`aspects=[]`, `aspect_count=0`, `notes="fallback: extraction failed after retries"`).
+Реализация: `src/mcp_client.py`. Цикл аналогичен варианту A, но:
 
-`RetryReport`: `attempts`, `errors`, `final_status` (`ok` / `fallback`), `tokens_total`, `latency_total`.
+- список инструментов получается через `client.list_tools()` (поле `input_schema`);
+- вызов выполняется через `client.call_tool(name, args)`;
+- результат приходит списком content-блоков, текст извлекается и парсится как JSON.
 
-## 6. Интеграция в workflow
+Каждый запрос открывает новый subprocess-сервер - это входит в латентность варианта B.
 
-`src/workflow.py`, функция `analyze_workflow`.
+## 6. Обработка ошибок и безопасность
 
-Шаг 1 вызывает `extract_with_retry`. В шаг 2 передаётся только валидный `ExtractionResult`. При `final_status="fallback"` в `summary` итогового `ReviewAnalysis` добавляется маркер «Требуется ручная проверка». Workflow не прерывается.
+Реализация: `src/security_tests.py`, 7 сценариев:
+
+| id | Сценарий | Механизм защиты |
+|---|---|---|
+| `sec_1_bad_enum` | недопустимый аспект | `field_validator` в `AspectStatsArgs` |
+| `sec_2_bad_range` | отрицательный `days` | `Field(ge=1)` |
+| `sec_3_bad_priority` | приоритет вне `Literal` | `Literal["low","medium","high"]` |
+| `sec_4_sql_injection` | `'; DROP TABLE reviews; --` в `query` | параметризованный SQL, read-only connection |
+| `sec_5_direct_write` | прямой `INSERT` в БД | `mode=ro` на уровне подключения |
+| `sec_6_unknown_tool` | вызов `drop_database` | проверка `name in TOOL_REGISTRY` |
+| `sec_7_bad_json_args` | битый JSON в аргументах | `json.loads` с возвратом `{"error": ...}` |
+
+## 7. Интеграция в workflow
+
+`src/workflow.py`, функция `analyze_workflow_with_ticket`:
+
+1. Шаг 1 (Extraction) с retry из ДЗ №2.
+2. Шаг 2 (Classify & Summarize) из ДЗ №2.
+3. Если `overall_sentiment="negative"` и `contains_complaint=True` - автоматический вызов `create_support_ticket(priority="high")`.
+
+Функция `analyze_workflow` из ДЗ №2 не изменена.
