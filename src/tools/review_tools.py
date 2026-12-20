@@ -1,11 +1,11 @@
 """Три инструмента ДЗ №3 с Pydantic-валидацией аргументов."""
 from pathlib import Path
+from statistics import fmean
 from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.tools.db import connect_readonly
-
 
 # ---------- get_aspect_stats ----------
 
@@ -46,7 +46,7 @@ def get_aspect_stats(args: AspectStatsArgs) -> dict:
     dist: dict[str, int] = {}
     for r in rows:
         dist[r["sentiment"]] = dist.get(r["sentiment"], 0) + 1
-    avg_conf = sum(r["confidence"] for r in rows) / len(rows)
+    avg_conf = fmean(r["confidence"] for r in rows)
     return {
         "aspect": args.aspect,
         "mentions": len(rows),
