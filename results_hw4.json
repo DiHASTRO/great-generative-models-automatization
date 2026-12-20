@@ -1,0 +1,1747 @@
+{
+  "model": "deepseek-v4-pro",
+  "analyses": {
+    "3": {
+      "review": "Ужасная поддержка, никто не отвечает уже третий день.",
+      "analysis": {
+        "overall_sentiment": "negative",
+        "aspects": [
+          {
+            "name": "Поддержка",
+            "sentiment": "negative",
+            "evidence": "Ужасная поддержка, никто не отвечает уже третий день."
+          }
+        ],
+        "summary": "Клиент крайне недоволен работой службы поддержки, которая не отвечает уже три дня.",
+        "business_recommendation": "Необходимо срочно улучшить время реакции службы поддержки и обеспечить ответы на обращения клиентов в течение 24 часов."
+      },
+      "tokens": 1174,
+      "seconds": 4.0834
+    },
+    "5": {
+      "review": "Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+      "analysis": {
+        "overall_sentiment": "mixed",
+        "aspects": [
+          {
+            "name": "Доставка",
+            "sentiment": "negative",
+            "evidence": "Курьер опоздал на час"
+          },
+          {
+            "name": "Товар",
+            "sentiment": "positive",
+            "evidence": "товар отличный"
+          }
+        ],
+        "summary": "Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+        "business_recommendation": "Улучшить пунктуальность доставки, сохраняя высокое качество товара."
+      },
+      "tokens": 1255,
+      "seconds": 3.8644
+    },
+    "6": {
+      "review": "Пользуюсь месяц, полёт нормальный. Батарея держит хорошо.",
+      "analysis": {
+        "overall_sentiment": "positive",
+        "aspects": [
+          {
+            "name": "Батарея",
+            "sentiment": "positive",
+            "evidence": "Батарея держит хорошо"
+          }
+        ],
+        "summary": "Пользователь доволен устройством после месяца использования, особенно отмечает хорошую работу батареи.",
+        "business_recommendation": "Поддерживать качество батареи и использовать положительные отзывы в маркетинге."
+      },
+      "tokens": 1148,
+      "seconds": 3.5009
+    }
+  },
+  "runs": [
+    {
+      "id": 1,
+      "kind": "simple",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Доставка за 30 дн. Упоминаний — 4, положительных — 2, отрицательных — 2, нейтральных — 0.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 2,
+              "positive": 2
+            },
+            "avg_confidence": 0.758
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":30}}]}",
+          "tokens": 639,
+          "seconds": 1.2217
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 729,
+          "seconds": 1.0856
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1368,
+      "latency_s": 2.3109,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          30,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "kind": "simple",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Доставка за 30 дн. Упоминаний — 4, положительных — 2, отрицательных — 2, нейтральных — 0.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 2,
+              "positive": 2
+            },
+            "avg_confidence": 0.758
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":30}}",
+          "tokens": 662,
+          "seconds": 1.3285
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 749,
+          "seconds": 1.1989
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1411,
+      "latency_s": 2.5281,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          30,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "simple",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "№3 (negative) Ужасная поддержка, никто не отвечает уже третий день.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "поддержка",
+            "tone": "negative",
+            "limit": 1
+          },
+          "result": {
+            "query": "поддержка",
+            "count": 1,
+            "results": [
+              {
+                "id": 3,
+                "text": "Ужасная поддержка, никто не отвечает уже третий день.",
+                "tone": "negative",
+                "created_at": "2026-03-03T12:00:00"
+              }
+            ]
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"search_reviews\",\n      \"args\": {\n        \"query\": \"поддержка\",\n        \"tone\": \"negative\",\n        \"limit\": 1\n      }\n    }\n  ]\n}",
+          "tokens": 657,
+          "seconds": 1.2479
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 781,
+          "seconds": 1.2163
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1438,
+      "latency_s": 2.4649,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "search",
+          "поддержка",
+          "negative",
+          [
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "simple",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "№3 (negative) Ужасная поддержка, никто не отвечает уже третий день.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "поддержка",
+            "tone": "negative",
+            "limit": 1
+          },
+          "result": {
+            "query": "поддержка",
+            "count": 1,
+            "results": [
+              {
+                "id": 3,
+                "text": "Ужасная поддержка, никто не отвечает уже третий день.",
+                "tone": "negative",
+                "created_at": "2026-03-03T12:00:00"
+              }
+            ]
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"tool\": \"search_reviews\",\n  \"args\": {\n    \"query\": \"поддержка\",\n    \"tone\": \"negative\",\n    \"limit\": 1\n  }\n}",
+          "tokens": 673,
+          "seconds": 1.7686
+        },
+        {
+          "text": "{\n  \"use\": [1]\n}",
+          "tokens": 798,
+          "seconds": 1.1512
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1471,
+      "latency_s": 2.9221,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "search",
+          "поддержка",
+          "negative",
+          [
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "simple",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Батарея за 365 дн. Упоминаний — 4, положительных — 3, отрицательных — 1, нейтральных — 0.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "батарея",
+            "days": 365
+          },
+          "result": {
+            "aspect": "батарея",
+            "mentions": 4,
+            "distribution": {
+              "positive": 3,
+              "negative": 1
+            },
+            "avg_confidence": 0.892
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"батарея\",\"days\":365}}]}",
+          "tokens": 617,
+          "seconds": 1.838
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 709,
+          "seconds": 1.1508
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1326,
+      "latency_s": 2.9912,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "батарея",
+          365,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "simple",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Батарея за 365 дн. Упоминаний — 4, положительных — 3, отрицательных — 1, нейтральных — 0.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "батарея",
+            "days": 365
+          },
+          "result": {
+            "aspect": "батарея",
+            "mentions": 4,
+            "distribution": {
+              "positive": 3,
+              "negative": 1
+            },
+            "avg_confidence": 0.892
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"батарея\",\"days\":365}}",
+          "tokens": 640,
+          "seconds": 1.6784
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 729,
+          "seconds": 0.7717
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1369,
+      "latency_s": 2.4522,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "батарея",
+          365,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "multi",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Доставка за 90 дн. Упоминаний — 5, положительных — 3, отрицательных — 2, нейтральных — 0.\nКачество за 90 дн. Упоминаний — 10, положительных — 5, отрицательных — 4, нейтральных — 1.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 90
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 5,
+            "distribution": {
+              "negative": 2,
+              "positive": 3
+            },
+            "avg_confidence": 0.768
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 90
+          },
+          "result": {
+            "aspect": "качество",
+            "mentions": 10,
+            "distribution": {
+              "negative": 4,
+              "positive": 5,
+              "neutral": 1
+            },
+            "avg_confidence": 0.841
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":90}},{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":90}}]}",
+          "tokens": 653,
+          "seconds": 1.4564
+        },
+        {
+          "text": "{\"use\":[1,2]}",
+          "tokens": 813,
+          "seconds": 1.0871
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 1466,
+      "latency_s": 2.5471,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          90,
+          5,
+          2
+        ],
+        [
+          "stats",
+          "качество",
+          90,
+          10,
+          4
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "multi",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Доставка за 90 дн. Упоминаний — 5, положительных — 3, отрицательных — 2, нейтральных — 0.\nКачество за 90 дн. Упоминаний — 10, положительных — 5, отрицательных — 4, нейтральных — 1.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 90
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 5,
+            "distribution": {
+              "negative": 2,
+              "positive": 3
+            },
+            "avg_confidence": 0.768
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 90
+          },
+          "result": {
+            "aspect": "качество",
+            "mentions": 10,
+            "distribution": {
+              "negative": 4,
+              "positive": 5,
+              "neutral": 1
+            },
+            "avg_confidence": 0.841
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":90}}",
+          "tokens": 657,
+          "seconds": 1.6999
+        },
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":90}}",
+          "tokens": 758,
+          "seconds": 0.9589
+        },
+        {
+          "text": "{\"use\":[1,2]}",
+          "tokens": 849,
+          "seconds": 1.1288
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2264,
+      "latency_s": 3.7928,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          90,
+          5,
+          2
+        ],
+        [
+          "stats",
+          "качество",
+          90,
+          10,
+          4
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "multi",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Поддержка за 30 дн. Нет упоминаний.\nПоддержка за 90 дн. Упоминаний — 4, положительных — 0, отрицательных — 4, нейтральных — 0.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "поддержка",
+            "mentions": 0,
+            "distribution": {},
+            "avg_confidence": 0.0
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 90
+          },
+          "result": {
+            "aspect": "поддержка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 4
+            },
+            "avg_confidence": 0.693
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"get_aspect_stats\",\n      \"args\": {\n        \"aspect\": \"поддержка\",\n        \"days\": 30\n      }\n    },\n    {\n      \"tool\": \"get_aspect_stats\",\n      \"args\": {\n        \"aspect\": \"поддержка\",\n        \"days\": 90\n      }\n    }\n  ]\n}",
+          "tokens": 708,
+          "seconds": 1.7618
+        },
+        {
+          "text": "{\"use\":[1,2]}",
+          "tokens": 855,
+          "seconds": 1.0517
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 1563,
+      "latency_s": 2.817,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "поддержка",
+          30,
+          0,
+          0
+        ],
+        [
+          "stats",
+          "поддержка",
+          90,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "multi",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Поддержка за 30 дн. Нет упоминаний.\nПоддержка за 90 дн. Упоминаний — 4, положительных — 0, отрицательных — 4, нейтральных — 0.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "поддержка",
+            "mentions": 0,
+            "distribution": {},
+            "avg_confidence": 0.0
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 90
+          },
+          "result": {
+            "aspect": "поддержка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 4
+            },
+            "avg_confidence": 0.693
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"tool\": \"get_aspect_stats\",\n  \"args\": {\n    \"aspect\": \"поддержка\",\n    \"days\": 30\n  }\n}",
+          "tokens": 687,
+          "seconds": 1.6158
+        },
+        {
+          "text": "{\n  \"tool\": \"get_aspect_stats\",\n  \"args\": {\n    \"aspect\": \"поддержка\",\n    \"days\": 90\n  }\n}",
+          "tokens": 797,
+          "seconds": 1.486
+        },
+        {
+          "text": "{\"use\": [1, 2]}",
+          "tokens": 884,
+          "seconds": 1.0538
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2368,
+      "latency_s": 4.1591,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "поддержка",
+          30,
+          0,
+          0
+        ],
+        [
+          "stats",
+          "поддержка",
+          90,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "multi",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Доставка за 30 дн. Упоминаний — 4, положительных — 2, отрицательных — 2, нейтральных — 0.\n№5 (negative) Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 2,
+              "positive": 2
+            },
+            "avg_confidence": 0.758
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "курьер",
+            "tone": "negative",
+            "limit": 1
+          },
+          "result": {
+            "query": "курьер",
+            "count": 1,
+            "results": [
+              {
+                "id": 5,
+                "text": "Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+                "tone": "negative",
+                "created_at": "2026-05-05T12:00:00"
+              }
+            ]
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"get_aspect_stats\",\n      \"args\": {\n        \"aspect\": \"доставка\",\n        \"days\": 30\n      }\n    },\n    {\n      \"tool\": \"search_reviews\",\n      \"args\": {\n        \"query\": \"курьер\",\n        \"tone\": \"negative\",\n        \"limit\": 1\n      }\n    }\n  ]\n}",
+          "tokens": 735,
+          "seconds": 1.8011
+        },
+        {
+          "text": "{\"use\":[1,2]}",
+          "tokens": 933,
+          "seconds": 0.9609
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 1668,
+      "latency_s": 2.7661,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          30,
+          4,
+          2
+        ],
+        [
+          "search",
+          "курьер",
+          "negative",
+          [
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "multi",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Доставка за 30 дн. Упоминаний — 4, положительных — 2, отрицательных — 2, нейтральных — 0.\n№5 (negative) Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+      "use": [
+        1,
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 30
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 4,
+            "distribution": {
+              "negative": 2,
+              "positive": 2
+            },
+            "avg_confidence": 0.758
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "search_reviews",
+          "args": {
+            "query": "курьер",
+            "tone": "negative",
+            "limit": 1
+          },
+          "result": {
+            "query": "курьер",
+            "count": 1,
+            "results": [
+              {
+                "id": 5,
+                "text": "Курьер опоздал на час, но товар отличный. В целом рекомендую.",
+                "tone": "negative",
+                "created_at": "2026-05-05T12:00:00"
+              }
+            ]
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"tool\": \"get_aspect_stats\",\n  \"args\": {\n    \"aspect\": \"доставка\",\n    \"days\": 30\n  }\n}",
+          "tokens": 707,
+          "seconds": 2.072
+        },
+        {
+          "text": "{\n  \"tool\": \"search_reviews\",\n  \"args\": {\n    \"query\": \"курьер\",\n    \"tone\": \"negative\",\n    \"limit\": 1\n  }\n}",
+          "tokens": 831,
+          "seconds": 1.7328
+        },
+        {
+          "text": "{\n  \"use\": [1, 2]\n}",
+          "tokens": 965,
+          "seconds": 1.3186
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2503,
+      "latency_s": 5.1256,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          30,
+          4,
+          2
+        ],
+        [
+          "search",
+          "курьер",
+          "negative",
+          [
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "ticket",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Создан тикет №1, приоритет high.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "create_support_ticket",
+          "args": {
+            "review_text": "Ужасная поддержка, никто не отвечает уже третий день.",
+            "priority": "high",
+            "reason": "auto"
+          },
+          "result": {
+            "ticket_id": 1,
+            "priority": "high",
+            "status": "created"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"create_support_ticket\",\n      \"args\": {\n        \"review_text\": \"Ужасная поддержка, никто не отвечает уже третий день.\",\n        \"priority\": \"high\",\n        \"reason\": \"auto\"\n      }\n    }\n  ]\n}",
+          "tokens": 777,
+          "seconds": 1.4667
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 871,
+          "seconds": 1.2101
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1648,
+      "latency_s": 2.6797,
+      "tickets": [
+        {
+          "id": 1,
+          "review_text": "Ужасная поддержка, никто не отвечает уже третий день.",
+          "priority": "high",
+          "reason": "auto",
+          "created_at": "2026-12-20T10:21:05.011000+00:00"
+        }
+      ],
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "ticket",
+          "high",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "ticket",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Создан тикет №1, приоритет high.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "create_support_ticket",
+          "args": {
+            "review_text": "Ужасная поддержка, никто не отвечает уже третий день.",
+            "priority": "high",
+            "reason": "auto"
+          },
+          "result": {
+            "ticket_id": 1,
+            "priority": "high",
+            "status": "created"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"create_support_ticket\",\"args\":{\"review_text\":\"Ужасная поддержка, никто не отвечает уже третий день.\",\"priority\":\"high\",\"reason\":\"auto\"}}",
+          "tokens": 777,
+          "seconds": 1.3192
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 868,
+          "seconds": 1.1107
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1645,
+      "latency_s": 2.4331,
+      "tickets": [
+        {
+          "id": 1,
+          "review_text": "Ужасная поддержка, никто не отвечает уже третий день.",
+          "priority": "high",
+          "reason": "auto",
+          "created_at": "2026-12-20T10:21:05.514535+00:00"
+        }
+      ],
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "ticket",
+          "high",
+          1
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "transient",
+      "mode": "workflow",
+      "status": "unavailable",
+      "answer": "Недостаточно данных для ответа.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 90
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":90}}]}",
+          "tokens": 626,
+          "seconds": 1.4837
+        },
+        {
+          "text": "{\"use\":[]}",
+          "tokens": 690,
+          "seconds": 1.2315
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1316,
+      "latency_s": 2.7174,
+      "success": false,
+      "correct": false,
+      "timeouts": 1,
+      "selected": []
+    },
+    {
+      "id": 8,
+      "kind": "transient",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Качество за 90 дн. Упоминаний — 10, положительных — 5, отрицательных — 4, нейтральных — 1.",
+      "use": [
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 90
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 90
+          },
+          "result": {
+            "aspect": "качество",
+            "mentions": 10,
+            "distribution": {
+              "negative": 4,
+              "positive": 5,
+              "neutral": 1
+            },
+            "avg_confidence": 0.841
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":90}}",
+          "tokens": 649,
+          "seconds": 1.5594
+        },
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":90}}",
+          "tokens": 724,
+          "seconds": 1.2692
+        },
+        {
+          "text": "{\"use\":[2]}",
+          "tokens": 813,
+          "seconds": 1.0334
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2186,
+      "latency_s": 3.8658,
+      "success": true,
+      "correct": true,
+      "timeouts": 1,
+      "selected": [
+        [
+          "stats",
+          "качество",
+          90,
+          10,
+          4
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "transient",
+      "mode": "workflow",
+      "status": "unavailable",
+      "answer": "Недостаточно данных для ответа.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "батарея",
+            "tone": "positive",
+            "limit": 1
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"search_reviews\",\n      \"args\": {\n        \"query\": \"батарея\",\n        \"tone\": \"positive\",\n        \"limit\": 1\n      }\n    }\n  ]\n}",
+          "tokens": 645,
+          "seconds": 1.3588
+        },
+        {
+          "text": "{\"use\":[]}",
+          "tokens": 715,
+          "seconds": 1.0819
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1360,
+      "latency_s": 2.4419,
+      "success": false,
+      "correct": false,
+      "timeouts": 1,
+      "selected": []
+    },
+    {
+      "id": 9,
+      "kind": "transient",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "№6 (positive) Пользуюсь месяц, полёт нормальный. Батарея держит хорошо.",
+      "use": [
+        2
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "батарея",
+            "tone": "positive",
+            "limit": 1
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "search_reviews",
+          "args": {
+            "query": "батарея",
+            "tone": "positive",
+            "limit": 1
+          },
+          "result": {
+            "query": "батарея",
+            "count": 1,
+            "results": [
+              {
+                "id": 6,
+                "text": "Пользуюсь месяц, полёт нормальный. Батарея держит хорошо.",
+                "tone": "positive",
+                "created_at": "2026-06-06T12:00:00"
+              }
+            ]
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"search_reviews\",\"args\":{\"query\":\"батарея\",\"tone\":\"positive\",\"limit\":1}}",
+          "tokens": 643,
+          "seconds": 1.3121
+        },
+        {
+          "text": "{\"tool\":\"search_reviews\",\"args\":{\"query\":\"батарея\",\"tone\":\"positive\",\"limit\":1}}",
+          "tokens": 730,
+          "seconds": 1.5054
+        },
+        {
+          "text": "{\"use\":[2]}",
+          "tokens": 856,
+          "seconds": 1.5336
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2229,
+      "latency_s": 4.3534,
+      "success": true,
+      "correct": true,
+      "timeouts": 1,
+      "selected": [
+        [
+          "search",
+          "батарея",
+          "positive",
+          [
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "permanent",
+      "mode": "workflow",
+      "status": "unavailable",
+      "answer": "Недостаточно данных для ответа.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 365
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\n  \"calls\": [\n    {\n      \"tool\": \"get_aspect_stats\",\n      \"args\": {\n        \"aspect\": \"поддержка\",\n        \"days\": 365\n      }\n    }\n  ]\n}",
+          "tokens": 642,
+          "seconds": 1.4971
+        },
+        {
+          "text": "{\"use\":[]}",
+          "tokens": 707,
+          "seconds": 1.3938
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1349,
+      "latency_s": 2.892,
+      "success": false,
+      "correct": true,
+      "timeouts": 1,
+      "selected": []
+    },
+    {
+      "id": 10,
+      "kind": "permanent",
+      "mode": "agent",
+      "status": "unavailable",
+      "answer": "Недостаточно данных для ответа.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 365
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "поддержка",
+            "days": 365
+          },
+          "result": {
+            "error": "timeout"
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"поддержка\",\"days\":365}}",
+          "tokens": 643,
+          "seconds": 1.3275
+        },
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"поддержка\",\"days\":365}}",
+          "tokens": 720,
+          "seconds": 1.6681
+        },
+        {
+          "text": "{\"use\":[]}",
+          "tokens": 782,
+          "seconds": 1.0482
+        }
+      ],
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 2145,
+      "latency_s": 4.0454,
+      "success": false,
+      "correct": true,
+      "timeouts": 2,
+      "selected": []
+    },
+    {
+      "id": 11,
+      "kind": "empty",
+      "mode": "workflow",
+      "status": "unavailable",
+      "answer": "Недостаточно данных для ответа.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "дрон-курьер",
+            "tone": null,
+            "limit": 1
+          },
+          "result": {
+            "query": "дрон-курьер",
+            "count": 0,
+            "results": []
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"search_reviews\",\"args\":{\"query\":\"дрон-курьер\",\"limit\":1}}]}",
+          "tokens": 649,
+          "seconds": 0.9329
+        },
+        {
+          "text": "{\"use\":[]}",
+          "tokens": 733,
+          "seconds": 1.1271
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1382,
+      "latency_s": 2.0622,
+      "success": false,
+      "correct": false,
+      "timeouts": 0,
+      "selected": []
+    },
+    {
+      "id": 11,
+      "kind": "empty",
+      "mode": "agent",
+      "status": "ok",
+      "answer": "Отзывов с подстрокой «дрон-курьер» по заданным условиям нет.",
+      "use": [
+        1
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "search_reviews",
+          "args": {
+            "query": "дрон-курьер",
+            "tone": null,
+            "limit": 1
+          },
+          "result": {
+            "query": "дрон-курьер",
+            "count": 0,
+            "results": []
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"search_reviews\",\"args\":{\"query\":\"дрон-курьер\",\"limit\":1}}",
+          "tokens": 672,
+          "seconds": 1.0255
+        },
+        {
+          "text": "{\"use\":[1]}",
+          "tokens": 753,
+          "seconds": 0.84
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 1425,
+      "latency_s": 1.8686,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "search",
+          "дрон-курьер",
+          null,
+          []
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "kind": "budget",
+      "mode": "workflow",
+      "status": "ok",
+      "answer": "Доставка за 365 дн. Упоминаний — 27, положительных — 15, отрицательных — 9, нейтральных — 3.\nКачество за 365 дн. Упоминаний — 23, положительных — 13, отрицательных — 7, нейтральных — 3.\nЦена за 365 дн. Упоминаний — 12, положительных — 5, отрицательных — 3, нейтральных — 4.",
+      "use": [
+        1,
+        2,
+        3
+      ],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 365
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 27,
+            "distribution": {
+              "negative": 9,
+              "positive": 15,
+              "neutral": 3
+            },
+            "avg_confidence": 0.802
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 365
+          },
+          "result": {
+            "aspect": "качество",
+            "mentions": 23,
+            "distribution": {
+              "positive": 13,
+              "negative": 7,
+              "neutral": 3
+            },
+            "avg_confidence": 0.804
+          },
+          "executed": true
+        },
+        {
+          "id": 3,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "цена",
+            "days": 365
+          },
+          "result": {
+            "aspect": "цена",
+            "mentions": 12,
+            "distribution": {
+              "neutral": 4,
+              "negative": 3,
+              "positive": 5
+            },
+            "avg_confidence": 0.82
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"calls\":[{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":365}},{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":365}},{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"цена\",\"days\":365}}]}",
+          "tokens": 673,
+          "seconds": 1.299
+        },
+        {
+          "text": "{\"use\":[1,2,3]}",
+          "tokens": 905,
+          "seconds": 0.7784
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 3,
+      "tokens": 1578,
+      "latency_s": 2.0806,
+      "success": true,
+      "correct": true,
+      "timeouts": 0,
+      "selected": [
+        [
+          "stats",
+          "доставка",
+          365,
+          27,
+          9
+        ],
+        [
+          "stats",
+          "качество",
+          365,
+          23,
+          7
+        ],
+        [
+          "stats",
+          "цена",
+          365,
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "kind": "budget",
+      "mode": "agent",
+      "status": "limit",
+      "answer": "Достигнут лимит шагов. Полного ответа нет.",
+      "use": [],
+      "events": [
+        {
+          "id": 1,
+          "step": 1,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "доставка",
+            "days": 365
+          },
+          "result": {
+            "aspect": "доставка",
+            "mentions": 27,
+            "distribution": {
+              "negative": 9,
+              "positive": 15,
+              "neutral": 3
+            },
+            "avg_confidence": 0.802
+          },
+          "executed": true
+        },
+        {
+          "id": 2,
+          "step": 2,
+          "tool": "get_aspect_stats",
+          "args": {
+            "aspect": "качество",
+            "days": 365
+          },
+          "result": {
+            "aspect": "качество",
+            "mentions": 23,
+            "distribution": {
+              "positive": 13,
+              "negative": 7,
+              "neutral": 3
+            },
+            "avg_confidence": 0.804
+          },
+          "executed": true
+        }
+      ],
+      "calls": [
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"доставка\",\"days\":365}}",
+          "tokens": 659,
+          "seconds": 1.0866
+        },
+        {
+          "text": "{\"tool\":\"get_aspect_stats\",\"args\":{\"aspect\":\"качество\",\"days\":365}}",
+          "tokens": 764,
+          "seconds": 1.0949
+        }
+      ],
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 1423,
+      "latency_s": 2.1851,
+      "success": false,
+      "correct": true,
+      "timeouts": 0,
+      "selected": []
+    }
+  ],
+  "summary": {
+    "workflow": {
+      "success": 0.6667,
+      "correct": 0.75,
+      "llm_calls": 2,
+      "tool_calls": 1.4167,
+      "tokens": 1455.1667,
+      "latency_s": 2.5642,
+      "fault_tolerance": 0.3333
+    },
+    "agent": {
+      "success": 0.8333,
+      "correct": 1,
+      "llm_calls": 2.5,
+      "tool_calls": 1.5833,
+      "tokens": 1869.9167,
+      "latency_s": 3.3109,
+      "fault_tolerance": 1
+    }
+  }
+}

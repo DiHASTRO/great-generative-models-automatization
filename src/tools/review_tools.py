@@ -1,14 +1,19 @@
 """Три инструмента ДЗ №3 с Pydantic-валидацией аргументов."""
+from pathlib import Path
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.tools.db import connect_readonly
 
 
 # ---------- get_aspect_stats ----------
 
-class AspectStatsArgs(BaseModel):
+class ToolArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class AspectStatsArgs(ToolArgs):
     aspect: str = Field(min_length=2, max_length=50)
     days: int = Field(default=30, ge=1, le=365)
 
@@ -52,7 +57,7 @@ def get_aspect_stats(args: AspectStatsArgs) -> dict:
 
 # ---------- search_reviews ----------
 
-class SearchReviewsArgs(BaseModel):
+class SearchReviewsArgs(ToolArgs):
     query: str = Field(min_length=1, max_length=100)
     tone: Optional[Literal["positive", "negative", "neutral"]] = None
     limit: int = Field(default=5, ge=1, le=20)
@@ -75,7 +80,7 @@ def search_reviews(args: SearchReviewsArgs) -> dict:
         if args.tone:
             sql += " AND overall_tone = ?"
             params.append(args.tone)
-        sql += " LIMIT ?"
+        sql += " ORDER BY id LIMIT ?"
         params.append(args.limit)
         rows = conn.execute(sql, params).fetchall()
     finally:
@@ -92,19 +97,18 @@ def search_reviews(args: SearchReviewsArgs) -> dict:
 
 # ---------- create_support_ticket ----------
 
-class CreateTicketArgs(BaseModel):
+class CreateTicketArgs(ToolArgs):
     review_text: str = Field(min_length=5, max_length=2000)
     priority: Literal["low", "medium", "high"] = "medium"
     reason: str = Field(default="auto", max_length=200)
 
 
-def create_support_ticket(args: CreateTicketArgs) -> dict:
+def create_support_ticket(args: CreateTicketArgs, *, path: Path | None = None) -> dict:
     """Создаёт тикет в data/tickets.json. Запись разрешена только в выделенный файл."""
     from datetime import datetime, timezone
     import json
-    from pathlib import Path
 
-    path = Path(__file__).resolve().parent.parent.parent / "data" / "tickets.json"
+    path = path or Path(__file__).resolve().parent.parent.parent / "data" / "tickets.json"
     tickets = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     ticket = {
         "id": len(tickets) + 1,

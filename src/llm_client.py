@@ -90,7 +90,9 @@ def chat_json(
                 max_tokens=max_tokens,
                 temperature=temperature,
             )
-            if reasoning_effort is not None:
+            if reasoning_effort == "none":
+                kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+            elif reasoning_effort is not None:
                 kwargs["reasoning_effort"] = reasoning_effort
             response = client.chat.completions.create(**kwargs)
             content = response.choices[0].message.content or ""
@@ -108,8 +110,8 @@ def chat_json(
             if attempt <= retries:
                 continue
             raise RuntimeError(
-                f"Ошибка DeepSeek API после {retries + 1} попыток: {e}"
-            ) from e
+                f"Ошибка DeepSeek API после {retries + 1} попыток: {type(e).__name__}"
+            ) from None
         except Exception as e:
             last_error = e
             if attempt <= retries:
@@ -168,8 +170,8 @@ def responses_json_schema(
             if attempt <= retries:
                 continue
             raise RuntimeError(
-                f"Ошибка DeepSeek API после {retries + 1} попыток: {e}"
-            ) from e
+                f"Ошибка DeepSeek API после {retries + 1} попыток: {type(e).__name__}"
+            ) from None
         except Exception as e:
             last_error = e
             if attempt <= retries:

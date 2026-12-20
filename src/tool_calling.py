@@ -6,8 +6,6 @@ from typing import Any, Callable
 
 from pydantic import ValidationError
 
-from src.config import DEEPSEEK_MODEL
-from src.llm_client import client
 from src.tools.review_tools import (
     AspectStatsArgs, get_aspect_stats,
     SearchReviewsArgs, search_reviews,
@@ -105,6 +103,9 @@ SYSTEM_PROMPT = """\
 
 def run_agent(user_query: str, max_iterations: int = 6) -> AgentRun:
     """Цикл: LLM -> tool_calls -> результаты -> LLM ... до финального ответа."""
+    from src.config import DEEPSEEK_MODEL
+    from src.llm_client import client
+
     start = time.perf_counter()
     run = AgentRun(answer="")
 
